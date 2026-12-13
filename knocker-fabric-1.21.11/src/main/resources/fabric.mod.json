@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "knocker",
+  "version": "${version}",
+  "name": "Пошлый Кнокер",
+  "description": "Порт аддона Knocker (Bedrock) на Fabric. Оригинал: Telegram @knocker_horror",
+  "authors": ["Knocker Horror (оригинал)"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/knocker/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.knockerhorror.knocker.KnockerMod"],
+    "client": ["com.knockerhorror.knocker.client.KnockerClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "geckolib": ">=5.4"
+  }
+}
