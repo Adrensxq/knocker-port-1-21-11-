@@ -7,6 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Что лежит в репозитории
+        run: |
+          pwd
+          ls -la
+          find . -name build.gradle -not -path "./.git/*"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,9 +19,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.0
-      - run: gradle build --stacktrace
-        working-directory: knocker-fabric
+      - name: Сборка
+        run: |
+          DIR=$(dirname "$(find . -name build.gradle -not -path './.git/*' | head -n 1)")
+          echo "Проект найден в: $DIR"
+          cd "$DIR"
+          gradle build --stacktrace
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp build/libs/*.jar "$GITHUB_WORKSPACE/out/"
       - uses: actions/upload-artifact@v4
         with:
           name: knocker-jar
-          path: knocker-fabric/build/libs/*.jar
+          path: out/*.jar
