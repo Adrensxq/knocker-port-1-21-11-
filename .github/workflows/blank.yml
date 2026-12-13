@@ -15,7 +15,8 @@ jobs:
         with:
           gradle-version: 9.2.0
       - run: gradle build --stacktrace
+        working-directory: knocker-fabric
       - uses: actions/upload-artifact@v4
         with:
           name: knocker-jar
-          path: build/libs/*.jar
+          path: knocker-fabric/build/libs/*.jar
