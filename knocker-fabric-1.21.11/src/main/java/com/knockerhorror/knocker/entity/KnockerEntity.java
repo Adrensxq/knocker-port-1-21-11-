@@ -26,7 +26,7 @@ import net.minecraft.world.level.Level;
 // GeckoLib 5 — если какой-то import не находится, используйте «Import class» в IDE (пакеты менялись между 4 и 5)
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animatable.manager.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
